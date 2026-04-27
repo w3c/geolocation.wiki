@@ -1,3 +1,15 @@
+## Why This Document Exists
+
+[PR #195](https://github.com/w3c/geolocation/pull/195) adds approximate location support to the Geolocation API. After extensive discussion between the Chromium team (antosart, alvinjiooo, reillyeon) and the spec editor (marcoscaceres), we've converged on most of the design but remain split on one question: whether `"geolocation-approximate"` should be queryable via the Permissions API.
+
+Both sides have strong arguments. Rather than continue debating in a PR thread, we're presenting both models side by side so that privacy reviewers and other implementers can weigh in with fresh eyes.
+
+**What we're asking you to do:** Read the two models, consider the divergence scenarios, and tell us which privacy properties matter most for this API. The open questions at the end are the specific points where your input would be most valuable. We are not asking you to pick a winner; we are asking you to help us understand the privacy trade-offs so the working group can make an informed decision.
+
+This document was drafted to be neutral. It was reviewed by both sides before distribution, and the appendix describes exactly how it was generated (including the prompt template) so you can verify the framing is fair.
+
+---
+
 ## Problem Statement
 
 Both approaches agree that the Geolocation API should support `PositionOptions.accuracyMode` to let sites declare whether they need `"precise"` or `"approximate"` location. They also agree on backward compatibility and on `"geolocation-approximate"` as a Permissions Policy token for iframe restriction. Both sides' most recent proposals omit `GeolocationPermissionStatus` and `coords.accuracyMode`.
