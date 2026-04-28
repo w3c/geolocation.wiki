@@ -126,17 +126,13 @@ Proponents acknowledge that two permission states genuinely can differ and that 
 
 #### Scenario 1: Passive Query on Page Load
 
-A third-party script calls `permissions.query({name: "geolocation-approximate"})` on page load. **Chromium:** returns `"granted"`, `"prompt"`, or `"denied"`, potentially revealing the user made a location privacy decision. **WebKit:** throws or returns `"prompt"` (no such queryable name). **Question:** What are the implications of a second queryable name on passive information availability?
+A third-party script calls `permissions.query({name: "geolocation"})` and `permissions.query({name: "geolocation-approximate"})` on page load. **Chromium:** returns `"granted"`, `"prompt"`, or `"denied"`, for both, and if the Internal State of the permissions is `granted/prompt` this reveals that the user made an approximate-only location decision. **WebKit:** throws or returns `"prompt"` on `permissions.query({name: "geolocation-approximate"})` (no such queryable name). **Question:** What are the implications of a second queryable name on passive information availability?
 
-#### Scenario 2: Disambiguating Accuracy Values
-
-A site receives `coords.accuracy` of 2000m after requesting precise. **Chromium:** the site can query both permission names and infer the user chose approximate-only. **WebKit:** the site cannot determine whether 2000m reflects user choice, bad GPS, or WiFi positioning. **Question:** How does disambiguation balance developer needs against concerns about identifying privacy-choosing users?
-
-#### Scenario 3: Permission Change via Browser UI
+#### Scenario 2: Permission Change via Browser UI
 
 A user grants approximate location through browser settings (not a prompt). **Chromium:** `onchange` fires on `"geolocation-approximate"`, the site reacts immediately. **WebKit:** if `"geolocation"` state didn't change, no `onchange` fires; the site doesn't detect the grant until reload. **Question:** How do `onchange` differences impact responsiveness to user-initiated permission changes?
 
-#### Scenario 4: Upgrade from Approximate to Precise
+#### Scenario 3: Upgrade from Approximate to Precise
 
 A mapping app needs precise after starting with approximate. **Chromium:** the app can check `query("geolocation")` to predict whether a prompt will appear. **WebKit:** the app calls `getCurrentPosition({accuracyMode: "precise"})` and cannot predict whether the UA will prompt. **Question:** How does prompt predictability influence consent experiences and access to prior privacy decisions?
 
