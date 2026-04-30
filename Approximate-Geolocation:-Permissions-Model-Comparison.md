@@ -1,6 +1,6 @@
 ## Why This Document Exists
 
-[PR #195](https://github.com/w3c/geolocation/pull/195) adds approximate location support to the Geolocation API. After extensive discussion between the Chromium team (antosart, alvinjiooo, reillyeon) and the spec editor (marcoscaceres), we've converged on most of the design but remain split on one question: whether `"geolocation-approximate"` should be queryable via the Permissions API.
+[PR #195](https://github.com/w3c/geolocation/pull/195) adds approximate location support to the Geolocation API. After extensive discussion between the Chromium team (antosart, alvinjiooo) and the spec editors (marcoscaceres, reillyeon), we've converged on most of the design but remain split on one question: whether `"geolocation-approximate"` should be queryable via the Permissions API.
 
 Both sides have strong arguments. Rather than continue debating in a PR thread, we're presenting both models side by side so that privacy reviewers and other implementers can weigh in with fresh eyes.
 
