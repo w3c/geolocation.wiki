@@ -39,7 +39,7 @@ Without any user gesture, `permissions.query()` returns standard `PermissionStat
 | granted/prompt | **prompt** | granted |
 | granted/granted | granted | granted |
 
-State 5 is the case in which the two permission queries return different values. That happens if a user was only prompted for approximate location and granted approximate-only. Here `"geolocation"` returns `"prompt"` (not `"granted"`), while `"geolocation-approximate"` returns `"granted"`. A site querying both names can distinguish "no decision yet" from "user chose approximate-only." (Note: the PR comment table shows `"prompt"` for State 5 query("geolocation-approximate"); the [explainer](https://github.com/explainers-by-googlers/approximate-geolocation/blob/main/permission-states.md) shows `"granted"`, consistent with the stated invariant. The table above uses the explainer's values.)
+State 5 is the case in which the two permission queries return different values. That happens if a user was only prompted for approximate location and granted. Here `"geolocation"` returns `"prompt"` (not `"granted"`), while `"geolocation-approximate"` returns `"granted"`. A site querying both names can distinguish "no decision yet" from "user chose approximate-only." (Note: the PR comment table shows `"prompt"` for State 5 query("geolocation-approximate"); the [explainer](https://github.com/explainers-by-googlers/approximate-geolocation/blob/main/permission-states.md) shows `"granted"`, consistent with the stated invariant. The table above uses the explainer's values.)
 
 Note on the other hand that a user prompted for both approximate and precise location will never end up in State 5.
 
